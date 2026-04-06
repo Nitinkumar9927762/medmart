@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --fg: 15 23 42;
+    --muted: 100 116 139;
+    --border: 226 232 240;
+    --card: 248 250 252;
+  }
+
+  .dark {
+    --bg: 10 10 10;
+    --fg: 248 250 252;
+    --muted: 148 163 184;
+    --border: 30 41 59;
+    --card: 15 23 42;
+  }
+
+  * { @apply border-border; }
+  body {
+    @apply bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html { scroll-behavior: smooth; }
+
+  ::selection {
+    @apply bg-primary-100 dark:bg-primary-900 text-primary-900 dark:text-primary-100;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl 
+           bg-primary-600 hover:bg-primary-700 active:bg-primary-800
+           text-white font-semibold text-sm transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           border border-slate-200 dark:border-slate-700
+           bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700
+           text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white
+           hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-sm transition-all duration-200;
+  }
+
+  /* ── Input ───────────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700
+           bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100
+           placeholder:text-slate-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800
+           shadow-card hover:shadow-card-hover transition-shadow duration-300;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green { @apply badge bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400; }
+  .badge-red   { @apply badge bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400; }
+  .badge-blue  { @apply badge bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400; }
+  .badge-amber { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400; }
+
+  /* ── Skeleton Loader ─────────────────────────────────────────────── */
+  .skeleton {
+    @apply relative overflow-hidden bg-slate-200 dark:bg-slate-700 rounded;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+    animation: shimmer 1.5s infinite;
+    background-size: 200% 100%;
+  }
+
+  /* ── Page Container ──────────────────────────────────────────────── */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Section Heading ─────────────────────────────────────────────── */
+  .section-heading {
+    @apply text-2xl font-bold text-slate-900 dark:text-white;
+  }
+
+  /* ── Discount Badge ──────────────────────────────────────────────── */
+  .discount-badge {
+    @apply absolute top-2 left-2 bg-green-500 text-white text-xs font-bold 
+           px-2 py-0.5 rounded-full z-10;
+  }
+
+  /* ── Star Rating ─────────────────────────────────────────────────── */
+  .star-filled { @apply text-amber-400 fill-amber-400; }
+  .star-empty  { @apply text-slate-300 dark:text-slate-600; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-emerald-500 bg-clip-text text-transparent;
+  }
+
+  .bg-glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl;
+  }
+
+  /* Hide scrollbar but keep scrolling */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
